@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { API_BASE, api, errMsg, getToken } from './api'
 
 /* ---------- Brand ---------- */
@@ -175,7 +176,8 @@ export function Modal({ open, onClose, title, children, wide = false }: { open: 
     }
   }, [open, onClose])
   if (!open) return null
-  return (
+  // Portal to <body> so a modal opened from inside a paragraph does not create invalid HTML nesting.
+  return createPortal(
     <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
       <div className={`modal ${wide ? 'modal-wide' : ''}`} role="dialog" aria-modal="true" aria-label={title || 'Dialog'}>
         <div className="modal-head">
@@ -184,7 +186,8 @@ export function Modal({ open, onClose, title, children, wide = false }: { open: 
         </div>
         <div className="modal-body">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 
