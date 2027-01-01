@@ -1,0 +1,21 @@
+{
+  "name": "LearnSphere — Learn anything. Understand everything.",
+  "short_name": "LearnSphere",
+  "description": "Turn your own PDFs, notes, videos and web pages into cited AI-guided courses, quizzes and flashcards.",
+  "start_url": "/home",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5EFE6",
+  "theme_color": "#6F4E37",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Create a course", "url": "/create", "description": "Turn your material into a course" },
+    { "name": "Review flashcards", "url": "/flashcards", "description": "Review cards due today" },
+    { "name": "Ask Lumi", "url": "/tutor", "description": "Ask a question about your material" }
+  ]
+}

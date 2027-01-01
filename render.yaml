@@ -1,0 +1,51 @@
+# Render Blueprint for the LearnSphere backend (free web service).
+# Docs: https://render.com/docs/blueprint-spec
+# After you create the service, set the secret values marked sync: false in the Render dashboard.
+services:
+  - type: web
+    name: learnsphere-api
+    runtime: python
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: EXPOSE_RESET_TOKEN
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: BACKEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: learnsphere-materials
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: AI_PROVIDER
+        value: auto
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
